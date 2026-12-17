@@ -198,6 +198,58 @@ body.cover-locked {
   text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
 }
 
+/* DreamsInvite-style Royal Curtain Split Transition */
+.curtain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  display: flex;
+  visibility: hidden;
+}
+
+.curtain-overlay.active {
+  visibility: visible;
+}
+
+.curtain-panel {
+  width: 50%;
+  height: 100%;
+  background:
+    radial-gradient(circle at center, rgba(235, 208, 130, 0.14) 0%, transparent 65%),
+    linear-gradient(135deg, #560a15 0%, #7c1424 55%, #560a15 100%);
+  border-color: var(--gold-bright);
+  border-style: solid;
+  border-width: 0;
+  transition: transform 1.15s cubic-bezier(0.77, 0, 0.175, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.curtain-left {
+  border-right-width: 3px;
+  transform: translateX(-100%);
+}
+
+.curtain-right {
+  border-left-width: 3px;
+  transform: translateX(100%);
+}
+
+.curtain-overlay.closing .curtain-left,
+.curtain-overlay.closing .curtain-right {
+  transform: translateX(0);
+}
+
+.curtain-overlay.opening .curtain-left {
+  transform: translateX(-105%);
+}
+
+.curtain-overlay.opening .curtain-right {
+  transform: translateX(105%);
+}
+
 /* =========================================================
    MAIN GUJARATI INVITATION PAGE
    ========================================================= */
@@ -883,6 +935,12 @@ section { margin-bottom: 48px; }
   </div>
 </div>
 
+<!-- ROYAL CURTAIN TRANSITION -->
+<div class="curtain-overlay" id="curtain-overlay" aria-hidden="true">
+  <div class="curtain-panel curtain-left"></div>
+  <div class="curtain-panel curtain-right"></div>
+</div>
+
 <!-- MAIN GUJARATI INVITATION -->
 <div class="invitation-shell" id="invitation-shell">
   <header class="nav" id="navbar">
@@ -1187,11 +1245,13 @@ section { margin-bottom: 48px; }
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
   }
 
-  // Cover Page Open / Close
+  // Cover Page Open / Close with Royal Curtain Split & Petal Burst
   const coverScreen = document.getElementById("cover-screen");
+  const curtainOverlay = document.getElementById("curtain-overlay");
   const invitationShell = document.getElementById("invitation-shell");
   const openBtn = document.getElementById("open-invite-btn");
   const backBtn = document.getElementById("back-to-cover");
+  let burstPetalsFn = null;
 
   // =========================================================
   // DIVINE BANSURI FLUTE & TANPURA DEVOTIONAL AUDIO (Web Audio)
@@ -1313,11 +1373,21 @@ section { margin-bottom: 48px; }
   }
 
   openBtn.addEventListener("click", () => {
-    coverScreen.classList.add("is-hidden");
-    document.body.classList.remove("cover-locked");
-    invitationShell.classList.add("is-open");
-    window.scrollTo({ top: 0, behavior: "smooth" });
     startDivineAudio().catch(() => {});
+    if (burstPetalsFn) burstPetalsFn();
+
+    curtainOverlay.classList.add("active", "closing");
+    setTimeout(() => {
+      coverScreen.classList.add("is-hidden");
+      document.body.classList.remove("cover-locked");
+      invitationShell.classList.add("is-open");
+      window.scrollTo({ top: 0 });
+      curtainOverlay.classList.remove("closing");
+      curtainOverlay.classList.add("opening");
+      setTimeout(() => {
+        curtainOverlay.classList.remove("active", "opening");
+      }, 1150);
+    }, 420);
   });
 
   backBtn.addEventListener("click", () => {
@@ -1575,6 +1645,27 @@ section { margin-bottom: 48px; }
       color: COLORS[Math.floor(Math.random() * COLORS.length)]
     }));
 
+    const burst = [];
+    burstPetalsFn = () => {
+      const cx = w / 2;
+      const cy = h * 0.52;
+      for (let i = 0; i < 48; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.5 + Math.random() * 6.5;
+        burst.push({
+          x: cx,
+          y: cy,
+          r: 4 + Math.random() * 6,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          rot: Math.random() * Math.PI * 2,
+          vrot: -0.08 + Math.random() * 0.16,
+          life: 1,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)]
+        });
+      }
+    };
+
     function draw() {
       ctx.clearRect(0, 0, w, h);
       for (const p of petals) {
@@ -1591,6 +1682,24 @@ section { margin-bottom: 48px; }
         ctx.fillStyle = p.color;
         ctx.beginPath();
         ctx.ellipse(0, 0, p.r, p.r * 0.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      for (let i = burst.length - 1; i >= 0; i--) {
+        const b = burst[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.12;
+        b.rot += b.vrot;
+        b.life -= 0.015;
+        if (b.life <= 0) { burst.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = b.life;
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.rot);
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, b.r, b.r * 0.6, 0, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
