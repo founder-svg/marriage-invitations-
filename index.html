@@ -568,21 +568,6 @@ section { margin-bottom: 52px; }
   margin: 0 0 14px;
 }
 
-.audio-dock {
-  margin-top: 18px;
-  padding: 16px;
-  border-radius: 16px;
-  background: rgba(252, 245, 229, 0.12);
-  border: 1px solid rgba(231, 198, 117, 0.4);
-}
-
-.audio-dock audio {
-  width: 100%;
-  height: 38px;
-  margin-top: 8px;
-  border-radius: 999px;
-}
-
 /* Marriage & Love Quotes */
 .quote-spotlight {
   max-width: 780px;
@@ -979,7 +964,7 @@ section { margin-bottom: 52px; }
     <div class="video-stage">
       <div class="cinema-frame" id="cinema-frame">
         <div class="cinema-inner">
-          <video id="invite-video" autoplay muted loop controls preload="auto" poster="assets/seemant-poster.jpg">
+          <video id="invite-video" autoplay muted loop preload="auto" poster="assets/seemant-poster.jpg">
             <source src="assets/seemant-video.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
           </video>
@@ -995,13 +980,6 @@ section { margin-bottom: 52px; }
         <p>
           A little one is on the way, and our hearts are filled with gratitude. From the sacred vows of marriage to this joyful Seemant Sanskar, your presence and blessings mean everything to us.
         </p>
-
-        <div class="audio-dock">
-          <div class="eyebrow eyebrow-gold">Invitation Melody · શુભ સંગીત</div>
-          <audio id="inline-audio" controls preload="metadata">
-            <source src="assets/seemant-audio.mp3" type="audio/mpeg">
-          </audio>
-        </div>
       </div>
     </div>
   </section>
@@ -1238,7 +1216,6 @@ section { margin-bottom: 52px; }
 
   // Audio & Video Autoplay + Coordination
   const bgAudio = document.getElementById("bg-audio");
-  const inlineAudio = document.getElementById("inline-audio");
   const audioToggle = document.getElementById("audio-toggle");
   const audioLabel = document.getElementById("audio-label");
   const video = document.getElementById("invite-video");
@@ -1274,7 +1251,7 @@ section { margin-bottom: 52px; }
 
   // Fallback: start whole-page audio on first user interaction anywhere if browser blocked initial autoplay
   function unlockAudioOnce() {
-    if (!userMutedBg && bgAudio.paused && inlineAudio.paused && (video.paused || video.muted)) {
+    if (!userMutedBg && bgAudio.paused) {
       tryAutoplayBgAudio();
     }
     ["pointerdown", "touchstart", "keydown"].forEach((evt) =>
@@ -1290,8 +1267,6 @@ section { margin-bottom: 52px; }
     try {
       if (bgAudio.paused) {
         userMutedBg = false;
-        if (!inlineAudio.paused) inlineAudio.pause();
-        if (!video.paused && !video.muted) video.muted = true;
         await bgAudio.play();
         syncAudioUI(true);
       } else {
@@ -1300,22 +1275,12 @@ section { margin-bottom: 52px; }
         syncAudioUI(false);
       }
     } catch {
-      showToast("Tap Play on the audio player in the video section.");
+      showToast("Tap anywhere on the page to play audio.");
     }
-  });
-
-  inlineAudio.addEventListener("play", () => {
-    if (!bgAudio.paused) { bgAudio.pause(); syncAudioUI(false); }
   });
 
   video.addEventListener("play", () => {
     cinemaFrame.classList.add("is-playing");
-  });
-  video.addEventListener("volumechange", () => {
-    if (!video.muted && !video.paused && !bgAudio.paused) {
-      bgAudio.pause();
-      syncAudioUI(false);
-    }
   });
   video.addEventListener("pause", () => cinemaFrame.classList.remove("is-playing"));
   video.addEventListener("ended", () => cinemaFrame.classList.remove("is-playing"));
