@@ -870,7 +870,7 @@ section { margin-bottom: 52px; }
   </div>
 </header>
 
-<audio id="bg-audio" src="assets/seemant-audio.mp3" preload="auto" loop></audio>
+<audio id="bg-audio" src="assets/seemant-audio.mp3" autoplay preload="auto" loop></audio>
 
 <main class="main-wrap">
 
@@ -965,13 +965,10 @@ section { margin-bottom: 52px; }
     <div class="video-stage">
       <div class="cinema-frame" id="cinema-frame">
         <div class="cinema-inner">
-          <video id="invite-video" controls playsinline preload="metadata" poster="assets/seemant-poster.jpg">
+          <video id="invite-video" autoplay muted loop controls playsinline preload="auto" poster="assets/seemant-poster.jpg">
             <source src="assets/seemant-video.mp4" type="video/mp4">
             Your browser does not support HTML5 video.
           </video>
-          <div class="video-play-overlay" id="video-overlay" role="button" tabindex="0" aria-label="Play invitation video">
-            <div class="play-pulse">&#9654;</div>
-          </div>
         </div>
       </div>
 
@@ -1225,14 +1222,14 @@ section { margin-bottom: 52px; }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // Audio & Video Coordination
+  // Audio & Video Autoplay + Coordination
   const bgAudio = document.getElementById("bg-audio");
   const inlineAudio = document.getElementById("inline-audio");
   const audioToggle = document.getElementById("audio-toggle");
   const audioLabel = document.getElementById("audio-label");
   const video = document.getElementById("invite-video");
-  const videoOverlay = document.getElementById("video-overlay");
   const cinemaFrame = document.getElementById("cinema-frame");
+  let userMutedBg = false;
 
   function syncAudioUI(playing) {
     audioToggle.classList.toggle("playing", playing);
@@ -1240,14 +1237,50 @@ section { margin-bottom: 52px; }
     audioLabel.textContent = playing ? "Pause Audio" : "Play Invitation Audio";
   }
 
-  audioToggle.addEventListener("click", async () => {
+  async function tryAutoplayBgAudio() {
+    if (userMutedBg || !bgAudio.paused) return true;
+    try {
+      await bgAudio.play();
+      syncAudioUI(true);
+      return true;
+    } catch {
+      syncAudioUI(false);
+      return false;
+    }
+  }
+
+  // Attempt immediate autoplay for both video (muted) and whole-page audio
+  video.play().catch(() => {});
+  tryAutoplayBgAudio().then((started) => {
+    if (!started) {
+      showToast("Tap anywhere to start invitation audio");
+    }
+  });
+
+  // Fallback: start whole-page audio on first user interaction anywhere if browser blocked initial autoplay
+  function unlockAudioOnce() {
+    if (!userMutedBg && bgAudio.paused && inlineAudio.paused && (video.paused || video.muted)) {
+      tryAutoplayBgAudio();
+    }
+    ["pointerdown", "touchstart", "keydown"].forEach((evt) =>
+      window.removeEventListener(evt, unlockAudioOnce)
+    );
+  }
+  ["pointerdown", "touchstart", "keydown"].forEach((evt) =>
+    window.addEventListener(evt, unlockAudioOnce, { passive: true })
+  );
+
+  audioToggle.addEventListener("click", async (e) => {
+    e.stopPropagation();
     try {
       if (bgAudio.paused) {
-        if (!video.paused) video.pause();
+        userMutedBg = false;
         if (!inlineAudio.paused) inlineAudio.pause();
+        if (!video.paused && !video.muted) video.muted = true;
         await bgAudio.play();
         syncAudioUI(true);
       } else {
+        userMutedBg = true;
         bgAudio.pause();
         syncAudioUI(false);
       }
@@ -1258,24 +1291,16 @@ section { margin-bottom: 52px; }
 
   inlineAudio.addEventListener("play", () => {
     if (!bgAudio.paused) { bgAudio.pause(); syncAudioUI(false); }
-    if (!video.paused) video.pause();
-  });
-
-  function startVideo() {
-    if (!bgAudio.paused) { bgAudio.pause(); syncAudioUI(false); }
-    if (!inlineAudio.paused) inlineAudio.pause();
-    video.play().catch(() => {});
-  }
-
-  videoOverlay.addEventListener("click", startVideo);
-  videoOverlay.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startVideo(); }
   });
 
   video.addEventListener("play", () => {
-    if (!bgAudio.paused) { bgAudio.pause(); syncAudioUI(false); }
-    if (!inlineAudio.paused) inlineAudio.pause();
     cinemaFrame.classList.add("is-playing");
+  });
+  video.addEventListener("volumechange", () => {
+    if (!video.muted && !video.paused && !bgAudio.paused) {
+      bgAudio.pause();
+      syncAudioUI(false);
+    }
   });
   video.addEventListener("pause", () => cinemaFrame.classList.remove("is-playing"));
   video.addEventListener("ended", () => cinemaFrame.classList.remove("is-playing"));
