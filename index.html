@@ -1,30 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="gu">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="|| શ્રી ગણેશાય નમઃ || You are warmly invited to Foram & Jayesh's Seemant Sanskar on Tuesday, 19 January 2027 at Rajgor Samajwadi, Bhuj, Gujarat.">
-<title>Foram &amp; Jayesh | સીમંત સંસ્કાર · Seemant Ceremony</title>
+<meta name="description" content="॥ શ્રી ગણેશાય નમઃ ॥ ફોરમ અને જયેશના સીમંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો. મંગળવાર, ૧૯ જાન્યુઆરી ૨૦૨૭, સવારે ૧૦:૦૦ કલાકે, રાજગોર સમાજવાડી, ભુજ.">
+<title>સીમંત સંસ્કાર | ફોરમ અને જયેશ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Serif+Gujarati:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Noto+Serif+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --maroon: #7c1424;
-  --maroon-deep: #590b17;
-  --maroon-rich: #941c2e;
+  --maroon-deep: #560a15;
+  --maroon-rich: #991d31;
   --gold: #c8963e;
-  --gold-bright: #e7c675;
-  --gold-soft: #f2dfb1;
+  --gold-bright: #ebd082;
+  --gold-soft: #f6e6be;
   --ivory: #fcf5e5;
   --ivory-card: #fffaf0;
-  --blush: #f5c2cd;
-  --teal: #1d5d6b;
   --ink: #431d19;
   --ink-soft: #6f463e;
   --line: #e4cfa3;
-  --shadow-royal: 0 24px 65px rgba(89, 11, 23, 0.16);
-  --shadow-soft: 0 14px 38px rgba(89, 11, 23, 0.09);
+  --shadow-royal: 0 24px 65px rgba(86, 10, 21, 0.16);
+  --shadow-soft: 0 14px 36px rgba(86, 10, 21, 0.09);
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -37,13 +35,18 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(circle at 12% 8%, rgba(245, 194, 205, 0.45) 0%, transparent 32%),
-    radial-gradient(circle at 88% 14%, rgba(231, 198, 117, 0.35) 0%, transparent 32%),
-    radial-gradient(circle at 50% 85%, rgba(245, 194, 205, 0.32) 0%, transparent 38%),
+    radial-gradient(circle at 12% 8%, rgba(245, 194, 205, 0.45) 0%, transparent 34%),
+    radial-gradient(circle at 88% 14%, rgba(235, 208, 130, 0.36) 0%, transparent 32%),
+    radial-gradient(circle at 50% 86%, rgba(245, 194, 205, 0.32) 0%, transparent 38%),
     #f9efe0;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  line-height: 1.6;
+  font-family: 'Noto Serif Gujarati', 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.7;
   overflow-x: hidden;
+}
+
+body.cover-locked {
+  overflow: hidden;
+  height: 100vh;
 }
 
 #petals-canvas {
@@ -52,62 +55,228 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  z-index: 60;
+}
+
+/* =========================================================
+   FULL-SCREEN ANIMATED COVER PAGE
+   ========================================================= */
+.cover-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 20px;
+  overflow: hidden;
+  background: #fdf3e7;
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s ease;
+}
+
+.cover-screen.is-hidden {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-bg {
+  position: absolute;
+  inset: -4%;
+  background: url('assets/seemant-cover-bg.jpg') center bottom / cover no-repeat;
+  animation: kenburns 18s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes kenburns {
+  0% { transform: scale(1) translateY(0); }
+  100% { transform: scale(1.07) translateY(-1.5%); }
+}
+
+.cover-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(255, 252, 244, 0.78) 0%, rgba(255, 248, 234, 0.35) 45%, rgba(86, 10, 21, 0.14) 100%);
   z-index: 1;
 }
 
-/* Sticky Navigation */
+.cover-content {
+  position: relative;
+  z-index: 2;
+  max-width: 520px;
+  margin-top: -12vh;
+  animation: cover-rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cover-rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cover-ganesh {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 6px;
+  color: var(--maroon);
+  filter: drop-shadow(0 4px 12px rgba(255, 255, 255, 0.85));
+  animation: float-gentle 4.5s ease-in-out infinite;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.cover-shri {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--maroon);
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.95);
+  margin-bottom: 4px;
+}
+
+.cover-title {
+  font-size: clamp(42px, 9vw, 62px);
+  font-weight: 700;
+  color: var(--maroon-deep);
+  line-height: 1.18;
+  margin: 4px 0 8px;
+  text-shadow: 0 3px 16px rgba(255, 255, 255, 0.95);
+}
+
+.cover-couple {
+  display: inline-block;
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: rgba(252, 245, 229, 0.88);
+  border: 1px solid var(--gold);
+  color: var(--maroon);
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(86, 10, 21, 0.12);
+}
+
+.open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 34px;
+  border-radius: 999px;
+  border: 2px solid var(--gold-bright);
+  background: linear-gradient(135deg, var(--maroon), var(--maroon-rich));
+  color: var(--ivory);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(86, 10, 21, 0.35), 0 0 0 0 rgba(235, 208, 130, 0.7);
+  animation: pulse-gold 2.2s infinite;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.open-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+
+@keyframes pulse-gold {
+  0% { box-shadow: 0 12px 32px rgba(86, 10, 21, 0.35), 0 0 0 0 rgba(235, 208, 130, 0.75); }
+  70% { box-shadow: 0 12px 32px rgba(86, 10, 21, 0.35), 0 0 0 18px rgba(235, 208, 130, 0); }
+  100% { box-shadow: 0 12px 32px rgba(86, 10, 21, 0.35), 0 0 0 0 rgba(235, 208, 130, 0); }
+}
+
+.cover-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--maroon-deep);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+}
+
+/* =========================================================
+   MAIN GUJARATI INVITATION PAGE
+   ========================================================= */
+.invitation-shell {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.invitation-shell.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 50;
-  padding: 13px 20px;
-  transition: background-color 0.35s ease, box-shadow 0.35s ease, padding 0.35s ease;
+  z-index: 40;
+  padding: 12px 18px;
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 .nav.scrolled {
-  background: rgba(252, 245, 229, 0.92);
+  background: rgba(252, 245, 229, 0.93);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  box-shadow: 0 8px 28px rgba(89, 11, 23, 0.1);
+  box-shadow: 0 8px 28px rgba(86, 10, 21, 0.1);
   border-bottom: 1px solid rgba(200, 150, 62, 0.35);
-  padding: 9px 20px;
 }
 
 .nav-inner {
-  max-width: 1120px;
+  max-width: 1080px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
-.nav-brand {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 24px;
-  font-weight: 700;
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: rgba(252, 245, 229, 0.92);
   color: var(--maroon);
-  text-decoration: none;
-  white-space: nowrap;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-.nav-brand span { color: var(--gold); font-style: italic; }
+.back-pill:hover {
+  background: var(--maroon);
+  color: var(--ivory);
+}
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
 }
 
 .nav-links a {
   text-decoration: none;
   color: var(--ink);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
   transition: color 0.2s ease;
 }
 
@@ -120,18 +289,13 @@ body {
   border: 1.5px solid var(--gold);
   background: linear-gradient(135deg, var(--maroon), var(--maroon-rich));
   color: var(--gold-soft);
-  padding: 8px 15px;
+  padding: 7px 15px;
   border-radius: 999px;
-  font-size: 12px;
+  font-family: inherit;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 6px 18px rgba(124, 20, 36, 0.22);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.audio-pill:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(124, 20, 36, 0.3);
 }
 
 .music-bars {
@@ -158,42 +322,34 @@ body {
   50% { height: 13px; }
 }
 
-/* Main Layout */
 .main-wrap {
   position: relative;
   z-index: 2;
-  max-width: 1120px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 88px 18px 64px;
+  padding: 84px 16px 64px;
 }
 
-section { margin-bottom: 52px; }
-
-.gujarati {
-  font-family: 'Noto Serif Gujarati', 'Shruti', serif;
-  line-height: 1.8;
-}
+section { margin-bottom: 48px; }
 
 .eyebrow {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 2.8px;
-  text-transform: uppercase;
+  letter-spacing: 1.6px;
   color: var(--gold);
 }
 
 .section-head {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 26px;
 }
 
 .section-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(32px, 5vw, 46px);
+  font-size: clamp(28px, 4.5vw, 40px);
   font-weight: 700;
   color: var(--maroon);
   margin: 6px 0 10px;
-  line-height: 1.12;
+  line-height: 1.2;
 }
 
 .section-sub {
@@ -203,7 +359,7 @@ section { margin-bottom: 52px; }
   font-size: 15px;
 }
 
-/* Royal Parchment Frame */
+/* Royal Parchment Card */
 .royal-card {
   position: relative;
   overflow: hidden;
@@ -211,7 +367,7 @@ section { margin-bottom: 52px; }
   border: 2px solid var(--gold);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-royal);
-  padding: 40px 30px;
+  padding: 38px 28px;
 }
 
 .royal-card::before {
@@ -225,8 +381,8 @@ section { margin-bottom: 52px; }
 
 .corner-flourish {
   position: absolute;
-  width: 78px;
-  height: 78px;
+  width: 72px;
+  height: 72px;
   color: var(--gold);
   opacity: 0.72;
   pointer-events: none;
@@ -236,23 +392,22 @@ section { margin-bottom: 52px; }
 .cf-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
 .cf-br { bottom: 14px; right: 14px; transform: scale(-1); }
 
-/* Hero Split Layout matching Poster + Details */
+/* Hero Invitation Card */
 .hero-grid {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: 34px;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
   align-items: center;
 }
 
 .poster-frame {
-  position: relative;
   border-radius: 22px;
   padding: 8px;
   background: linear-gradient(135deg, var(--gold-bright), var(--gold), var(--maroon));
-  box-shadow: 0 22px 50px rgba(89, 11, 23, 0.25);
-  animation: float-slow 5s ease-in-out infinite;
+  box-shadow: 0 22px 50px rgba(86, 10, 21, 0.25);
+  animation: float-gentle 5s ease-in-out infinite;
 }
 
 .poster-frame img {
@@ -262,53 +417,70 @@ section { margin-bottom: 52px; }
   border-radius: 16px;
 }
 
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+.hero-content { text-align: center; }
+
+.mandala-spin {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 8px;
+  color: var(--gold);
+  animation: slow-spin 28s linear infinite;
 }
 
-.hero-content {
-  text-align: center;
-}
-
-.ganesh-emblem {
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 6px;
-  color: var(--maroon);
+@keyframes slow-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .shri-ganesh {
   font-size: 16px;
   font-weight: 700;
   color: var(--maroon);
-  margin-bottom: 4px;
 }
 
-.seemant-gujarati {
-  font-size: clamp(32px, 4.8vw, 46px);
-  font-weight: 700;
-  color: var(--maroon);
-  margin: 2px 0;
-  line-height: 1.2;
-}
-
-.hero-names {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(40px, 6vw, 60px);
+.seemant-title {
+  font-size: clamp(34px, 5vw, 48px);
   font-weight: 700;
   color: var(--maroon-deep);
   margin: 4px 0 6px;
-  line-height: 1.02;
+  line-height: 1.2;
 }
 
-.hero-names span { color: var(--gold); font-style: italic; }
+.parents-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 440px;
+  margin: 14px auto 18px;
+}
 
-.hero-names-gu {
-  font-size: 19px;
-  font-weight: 600;
+.parent-box {
+  background: linear-gradient(160deg, #fffdf8, #f8ead0);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  padding: 12px 10px;
+  box-shadow: 0 6px 16px rgba(86, 10, 21, 0.07);
+}
+
+.parent-role {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.parent-name {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
   color: var(--maroon);
-  margin-bottom: 14px;
+}
+
+.invite-para {
+  font-size: 16px;
+  color: var(--ink);
+  max-width: 520px;
+  margin: 0 auto 18px;
 }
 
 .event-ribbon {
@@ -318,10 +490,8 @@ section { margin-bottom: 52px; }
   background: linear-gradient(135deg, var(--maroon), var(--maroon-rich));
   border: 1.5px solid var(--gold-bright);
   color: var(--ivory);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
   margin-bottom: 14px;
   box-shadow: 0 6px 18px rgba(124, 20, 36, 0.22);
 }
@@ -331,15 +501,14 @@ section { margin-bottom: 52px; }
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   max-width: 440px;
-  margin: 0 auto 20px;
+  margin: 0 auto 18px;
 }
 
 .cd-box {
   background: linear-gradient(180deg, #fffdf8, #f9edd4);
   border: 1.5px solid var(--gold);
   border-radius: 14px;
-  padding: 11px 6px;
-  box-shadow: 0 6px 16px rgba(89, 11, 23, 0.08);
+  padding: 10px 6px;
 }
 
 .cd-num {
@@ -354,16 +523,14 @@ section { margin-bottom: 52px; }
 .cd-label {
   display: block;
   margin-top: 4px;
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .info-list {
   text-align: left;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 14px 18px;
@@ -376,7 +543,7 @@ section { margin-bottom: 52px; }
   display: flex;
   align-items: flex-start;
   gap: 12px;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 
 .info-icon {
@@ -392,14 +559,13 @@ section { margin-bottom: 52px; }
 }
 
 .info-row strong { color: var(--maroon); }
-.info-gu { display: block; font-size: 13px; color: var(--ink-soft); }
+.info-sub { display: block; font-size: 12.5px; color: var(--ink-soft); }
 
-/* Pill Buttons matching Poster */
 .btn-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 11px;
+  gap: 10px;
 }
 
 .btn {
@@ -411,9 +577,10 @@ section { margin-bottom: 52px; }
   border: 1.5px solid var(--gold-bright);
   background: linear-gradient(135deg, var(--maroon), var(--maroon-rich));
   color: #fff;
-  padding: 12px 22px;
+  padding: 11px 20px;
   border-radius: 999px;
-  font-size: 13px;
+  font-family: inherit;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 8px 20px rgba(124, 20, 36, 0.24);
@@ -422,162 +589,28 @@ section { margin-bottom: 52px; }
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(124, 20, 36, 0.34);
+  box-shadow: 0 12px 26px rgba(124, 20, 36, 0.34);
 }
 
 .btn.secondary {
   background: #fffaf0;
   color: var(--maroon);
   border-color: var(--gold);
-  box-shadow: 0 6px 16px rgba(89, 11, 23, 0.08);
+  box-shadow: 0 6px 16px rgba(86, 10, 21, 0.08);
 }
 
-.btn.secondary:hover {
-  background: #faeed7;
-}
+.btn.secondary:hover { background: #faeed7; }
 
-/* Redesigned Animated Video Invitation Showcase */
-.video-showcase {
-  background: linear-gradient(160deg, #4b0913 0%, #7c1424 55%, #590b17 100%);
-  border: 2px solid var(--gold);
-  border-radius: var(--radius-xl);
-  padding: 42px 28px;
-  box-shadow: var(--shadow-royal);
-  color: var(--ivory);
-  position: relative;
-  overflow: hidden;
-}
-
-.video-showcase .section-title { color: var(--gold-bright); }
-.video-showcase .section-sub { color: var(--gold-soft); }
-
-.video-stage {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-  align-items: center;
-  max-width: 940px;
-  margin: 0 auto;
-}
-
-.cinema-frame {
-  position: relative;
-  max-width: 360px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 10px;
-  border-radius: 26px;
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold), #8c5c19, var(--gold-bright));
-  background-size: 200% 200%;
-  animation: shimmer-border 5s ease infinite;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-}
-
-.cinema-frame.is-playing {
-  box-shadow: 0 0 42px rgba(231, 198, 117, 0.45), 0 24px 60px rgba(0, 0, 0, 0.5);
-}
-
-@keyframes shimmer-border {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.cinema-inner {
-  position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-  background: #1a0609;
-}
-
-.cinema-inner video {
-  display: block;
-  width: 100%;
-  max-height: 540px;
-  object-fit: cover;
-  border-radius: 18px;
-}
-
-.video-play-overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, rgba(89, 11, 23, 0.25), rgba(30, 5, 9, 0.55));
-  cursor: pointer;
-  transition: opacity 0.3s ease;
-}
-
-.cinema-frame.is-playing .video-play-overlay {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.play-pulse {
-  width: 74px;
-  height: 74px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-  color: var(--maroon-deep);
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  padding-left: 4px;
-  box-shadow: 0 0 0 0 rgba(231, 198, 117, 0.7);
-  animation: pulse-ring 2s infinite;
-}
-
-@keyframes pulse-ring {
-  0% { box-shadow: 0 0 0 0 rgba(231, 198, 117, 0.65); }
-  70% { box-shadow: 0 0 0 20px rgba(231, 198, 117, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(231, 198, 117, 0); }
-}
-
-.video-story-card {
-  background: rgba(252, 245, 229, 0.08);
-  border: 1px solid rgba(231, 198, 117, 0.35);
-  border-radius: 22px;
-  padding: 28px 24px;
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-}
-
-.eyebrow-gold { color: var(--gold-bright); }
-.text-gold-soft { color: var(--gold-soft); }
-.text-center { text-align: center; }
-.section-title-sm { font-size: 32px; }
-.venue-addr-en { margin: 0 0 8px; }
-.venue-addr-gu { margin: 0 0 14px; font-size: 14px; color: var(--ink-soft); }
-.btn-row-start { justify-content: flex-start; }
-.attire-icon { font-size: 20px; }
-.section-head-compact { margin-bottom: 22px; }
-.btn-full { width: 100%; }
-.footer-gu { color: var(--maroon); margin: 4px 0 10px; }
-.btn-row-mt { margin-top: 20px; }
-.footer-meta { font-size: 12px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ink-soft); margin: 20px 0 0; }
-
-.video-story-card h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 30px;
-  color: var(--gold-bright);
-  margin: 6px 0 12px;
-}
-
-.video-story-card p {
-  color: var(--ivory);
-  font-size: 15px;
-  margin: 0 0 14px;
-}
-
-/* Marriage & Love Quotes */
+/* Quotes Section */
 .quote-spotlight {
   max-width: 780px;
-  margin: 0 auto 28px;
-  padding: 32px 26px;
+  margin: 0 auto 26px;
+  padding: 30px 24px;
   background: linear-gradient(145deg, #fffdf7, #f9eed9);
   border: 1.5px solid var(--gold);
   border-radius: var(--radius-lg);
   text-align: center;
-  min-height: 210px;
+  min-height: 195px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -585,30 +618,24 @@ section { margin-bottom: 52px; }
 
 .quote-mark {
   font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 62px;
+  font-size: 56px;
   line-height: 0.6;
   color: var(--gold);
   margin-bottom: 10px;
 }
 
 .quote-text {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(22px, 3vw, 29px);
-  font-style: italic;
+  font-size: clamp(19px, 2.8vw, 24px);
   font-weight: 600;
   color: var(--maroon-deep);
   margin: 0 auto 10px;
-  line-height: 1.38;
+  line-height: 1.65;
   transition: opacity 0.3s ease;
 }
 
-.quote-gujarati { font-size: 15.5px; color: var(--maroon); margin: 4px 0 10px; }
-
 .quote-author {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
   color: var(--gold);
 }
 
@@ -617,7 +644,7 @@ section { margin-bottom: 52px; }
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-top: 18px;
+  margin-top: 16px;
 }
 
 .q-arrow {
@@ -629,11 +656,9 @@ section { margin-bottom: 52px; }
   color: var(--maroon);
   font-size: 16px;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .q-arrow:hover { background: var(--maroon); color: #fff; }
-
 .q-dots { display: flex; gap: 8px; }
 .q-dot {
   width: 8px; height: 8px; border-radius: 999px; border: none;
@@ -652,33 +677,16 @@ section { margin-bottom: 52px; }
   border: 1px solid var(--line);
   border-top: 3px solid var(--gold);
   border-radius: var(--radius-md);
-  padding: 24px 20px;
+  padding: 22px 18px;
   box-shadow: var(--shadow-soft);
   transition: transform 0.25s ease;
 }
 
 .mini-card:hover { transform: translateY(-4px); }
-
-.mini-card h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 25px;
-  color: var(--maroon);
-  margin: 6px 0 8px;
-}
-
-.mini-card p {
-  font-size: 14.5px;
-  color: var(--ink-soft);
-  margin: 0;
-}
-
-.mini-quote {
-  font-family: 'Cormorant Garamond', Georgia, serif !important;
-  font-size: 19px !important;
-  color: var(--ink) !important;
-  font-style: italic;
-  margin-bottom: 8px !important;
-}
+.mini-card h3 { font-size: 21px; color: var(--maroon); margin: 6px 0 8px; }
+.mini-card p { font-size: 14.5px; color: var(--ink-soft); margin: 0; }
+.mini-quote { font-size: 16px; color: var(--ink); font-weight: 600; margin-bottom: 8px; }
+.text-center { text-align: center; }
 
 /* Schedule & Venue */
 .split-grid {
@@ -687,38 +695,37 @@ section { margin-bottom: 52px; }
   gap: 24px;
 }
 
+.section-title-sm { font-size: 28px; }
+
 .timeline { display: grid; gap: 14px; }
 
 .tl-item {
   display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 14px;
-  padding: 15px 16px;
+  grid-template-columns: 112px 1fr;
+  gap: 12px;
+  padding: 14px 16px;
   background: #fffdf7;
   border: 1px solid var(--line);
   border-left: 3px solid var(--maroon);
   border-radius: var(--radius-md);
 }
 
-.tl-time { font-size: 12px; font-weight: 700; color: var(--maroon); padding-top: 3px; }
-.tl-title { font-weight: 700; font-size: 15px; color: var(--ink); }
+.tl-time { font-size: 13px; font-weight: 700; color: var(--maroon); padding-top: 2px; }
+.tl-title { font-weight: 700; font-size: 15.5px; color: var(--ink); }
 .tl-desc { font-size: 13.5px; color: var(--ink-soft); margin-top: 2px; }
 
 .venue-box {
   background: linear-gradient(155deg, #fffdf8, #f9edd6);
   border: 1.5px solid var(--gold);
   border-radius: var(--radius-lg);
-  padding: 24px 22px;
+  padding: 22px 20px;
   margin-bottom: 16px;
 }
 
-.venue-name {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: var(--maroon);
-  margin: 4px 0 6px;
-}
+.venue-name { font-size: 24px; font-weight: 700; color: var(--maroon); margin: 4px 0 6px; }
+.venue-addr-gu { margin: 0 0 6px; font-size: 15px; }
+.venue-addr-en { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-soft); }
+.btn-row-start { justify-content: flex-start; }
 
 .attire-note {
   display: flex;
@@ -732,7 +739,11 @@ section { margin-bottom: 52px; }
   color: var(--ink-soft);
 }
 
+.attire-icon { font-size: 20px; }
+
 /* Blessings Wall */
+.section-head-compact { margin-bottom: 22px; }
+
 .blessings-grid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
@@ -742,10 +753,8 @@ section { margin-bottom: 52px; }
 .form-group { margin-bottom: 13px; }
 .form-group label {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
   color: var(--ink-soft);
   margin-bottom: 6px;
 }
@@ -766,6 +775,8 @@ section { margin-bottom: 52px; }
   border-color: var(--maroon);
   box-shadow: 0 0 0 3px rgba(124, 20, 36, 0.12);
 }
+
+.btn-full { width: 100%; }
 
 .wishes-list {
   display: grid;
@@ -792,19 +803,17 @@ section { margin-bottom: 52px; }
 
 .wish-name { font-weight: 700; font-size: 14.5px; color: var(--maroon); }
 .wish-tag {
-  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
-  padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--maroon-deep);
+  font-size: 10.5px; font-weight: 700; padding: 3px 9px;
+  border-radius: 999px; background: var(--gold-soft); color: var(--maroon-deep);
 }
 .wish-msg { font-size: 14px; color: var(--ink); margin: 0; }
 
 /* Footer */
 .footer-card { text-align: center; }
-.footer-card h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: 34px;
-  color: var(--maroon);
-  margin: 6px 0;
-}
+.footer-card h3 { font-size: 30px; color: var(--maroon); margin: 6px 0; }
+.footer-gu { color: var(--maroon); margin: 4px 0 10px; font-size: 17px; }
+.btn-row-mt { margin-top: 20px; }
+.footer-meta { font-size: 12.5px; color: var(--ink-soft); margin: 20px 0 0; }
 
 /* Toast & Reveal */
 .toast {
@@ -830,13 +839,13 @@ section { margin-bottom: 52px; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 900px) {
-  .hero-grid, .video-stage, .grid-3, .split-grid, .blessings-grid { grid-template-columns: 1fr; }
+  .hero-grid, .grid-3, .split-grid, .blessings-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
 }
 
 @media (max-width: 520px) {
-  .main-wrap { padding: 78px 12px 44px; }
-  .royal-card, .video-showcase { padding: 28px 16px; }
+  .main-wrap { padding: 76px 12px 44px; }
+  .royal-card { padding: 26px 16px; }
   .countdown { grid-template-columns: repeat(2, 1fr); max-width: 240px; }
   .tl-item { grid-template-columns: 1fr; gap: 4px; }
 }
@@ -848,319 +857,326 @@ section { margin-bottom: 52px; }
 }
 </style>
 </head>
-<body>
+<body class="cover-locked">
 
 <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
-<header class="nav" id="navbar">
-  <div class="nav-inner">
-    <a class="nav-brand" href="#invitation">Foram <span>&amp;</span> Jayesh</a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#invitation">Invitation</a>
-      <a href="#video-invite">Video</a>
-      <a href="#quotes">Love &amp; Marriage</a>
-      <a href="#details">Schedule &amp; Venue</a>
-      <a href="#blessings">Blessings</a>
-    </nav>
-    <button class="audio-pill" id="audio-toggle" type="button" aria-pressed="false">
-      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span id="audio-label">Play Invitation Audio</span>
-    </button>
+<!-- FULL-SCREEN ANIMATED COVER PAGE -->
+<div class="cover-screen" id="cover-screen">
+  <div class="cover-bg" aria-hidden="true"></div>
+  <div class="cover-glow" aria-hidden="true"></div>
+  <div class="cover-content">
+    <svg class="cover-ganesh" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M32 6C24 6 19 12 19 19C19 24 22 27 26 29C22 31 20 36 22 41C24 46 31 48 34 45C36 43 35 39 32 38C30 37 29 34 32 32C36 30 43 27 44 20C45 12 39 6 32 6Z" stroke="currentColor" stroke-width="2.2" fill="rgba(124,20,36,0.12)"/>
+      <path d="M16 18C12 18 10 23 13 27C16 30 20 28 20 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <path d="M48 18C52 18 54 23 51 27C48 30 44 28 44 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="32" cy="14" r="2.2" fill="currentColor"/>
+    </svg>
+
+    <div class="cover-shri">॥ શ્રી ગણેશાય નમઃ ॥</div>
+    <h1 class="cover-title">સીમંત સંસ્કાર</h1>
+    <div class="cover-couple">માતા: ફોરમ · પિતા: જયેશ</div>
+    <div>
+      <button class="open-btn" id="open-invite-btn" type="button">✨ આમંત્રણ જુઓ ✨</button>
+    </div>
+    <div class="cover-hint">શુભ આમંત્રણ અને મધુર વાંસળી સંગીત માટે અહીં ક્લિક કરો</div>
   </div>
-</header>
+</div>
 
-<audio id="bg-audio" src="assets/seemant-audio.mp3" autoplay preload="auto" loop></audio>
-
-<main class="main-wrap">
-
-  <!-- HERO INVITATION MATCHING POSTER -->
-  <section id="invitation" class="royal-card reveal visible">
-    <svg class="corner-flourish cf-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-      <path d="M4 76C4 36 36 4 76 4" stroke="currentColor" stroke-width="1.5"/>
-      <path d="M16 20C22 14 28 16 30 22C24 24 18 22 16 20Z" fill="currentColor"/>
-      <circle cx="14" cy="14" r="4" fill="currentColor"/>
-    </svg>
-    <svg class="corner-flourish cf-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-      <path d="M4 76C4 36 36 4 76 4" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="14" cy="14" r="4" fill="currentColor"/>
-    </svg>
-    <svg class="corner-flourish cf-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-      <path d="M4 76C4 36 36 4 76 4" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="14" cy="14" r="4" fill="currentColor"/>
-    </svg>
-    <svg class="corner-flourish cf-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-      <path d="M4 76C4 36 36 4 76 4" stroke="currentColor" stroke-width="1.5"/>
-      <circle cx="14" cy="14" r="4" fill="currentColor"/>
-    </svg>
-
-    <div class="hero-grid">
-      <div class="poster-frame">
-        <img src="assets/seemant-poster.jpg" alt="Foram &amp; Jayesh Seemant Sanskar Invitation Poster featuring Bal Krishna, peacocks, and lotus pond">
+<!-- MAIN GUJARATI INVITATION -->
+<div class="invitation-shell" id="invitation-shell">
+  <header class="nav" id="navbar">
+    <div class="nav-inner">
+      <div class="nav-left">
+        <button class="back-pill" id="back-to-cover" type="button">&#8592; પાછા જાઓ</button>
+        <nav class="nav-links" aria-label="મુખ્ય મેનુ">
+          <a href="#invitation">આમંત્રણ</a>
+          <a href="#quotes">લગ્ન અને પ્રેમ</a>
+          <a href="#journey">અમારી સફર</a>
+          <a href="#details">કાર્યક્રમ અને સ્થળ</a>
+          <a href="#blessings">શુભેચ્છાઓ</a>
+        </nav>
       </div>
+      <button class="audio-pill" id="audio-toggle" type="button" aria-pressed="false">
+        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="audio-label">વાંસળી સંગીત</span>
+      </button>
+    </div>
+  </header>
 
-      <div class="hero-content">
-        <svg class="ganesh-emblem" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M32 6C24 6 19 12 19 19C19 24 22 27 26 29C22 31 20 36 22 41C24 46 31 48 34 45C36 43 35 39 32 38C30 37 29 34 32 32C36 30 43 27 44 20C45 12 39 6 32 6Z" stroke="currentColor" stroke-width="2.2" fill="rgba(124,20,36,0.08)"/>
-          <path d="M16 18C12 18 10 23 13 27C16 30 20 28 20 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <path d="M48 18C52 18 54 23 51 27C48 30 44 28 44 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="32" cy="14" r="2" fill="currentColor"/>
-        </svg>
+  <main class="main-wrap">
 
-        <div class="shri-ganesh gujarati" lang="gu">॥ શ્રી ગણેશાય નમઃ ॥</div>
-        <div class="seemant-gujarati gujarati" lang="gu">સીમંત સંસ્કાર</div>
-        <h1 class="hero-names">Foram <span>&amp;</span> Jayesh</h1>
-        <div class="hero-names-gu gujarati" lang="gu">॥ ફોરમ અને જયેશ ॥</div>
+    <!-- HERO INVITATION CARD -->
+    <section id="invitation" class="royal-card reveal visible">
+      <svg class="corner-flourish cf-tl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M4 76C4 36 36 4 76 4" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="4" fill="currentColor"/>
+      </svg>
+      <svg class="corner-flourish cf-tr" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M4 76C4 36 36 4 76 4" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="4" fill="currentColor"/>
+      </svg>
+      <svg class="corner-flourish cf-bl" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M4 76C4 36 36 4 76 4" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="4" fill="currentColor"/>
+      </svg>
+      <svg class="corner-flourish cf-br" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+        <path d="M4 76C4 36 36 4 76 4" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="14" cy="14" r="4" fill="currentColor"/>
+      </svg>
 
-        <div class="event-ribbon">Event Starts In</div>
-
-        <div class="countdown" aria-live="polite">
-          <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-label">Days</span></div>
-          <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">Hours</span></div>
-          <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">Minutes</span></div>
-          <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">Seconds</span></div>
+      <div class="hero-grid">
+        <div class="poster-frame">
+          <img src="assets/seemant-poster.jpg" alt="ફોરમ અને જયેશ સીમંત સંસ્કાર આમંત્રણ પત્રિકા">
         </div>
 
-        <div class="info-list">
-          <div class="info-row">
-            <div class="info-icon" aria-hidden="true">📅</div>
-            <div>
-              <strong>Date:</strong> Tuesday, 19th January 2027
-              <span class="info-gu gujarati" lang="gu">(મંગળવાર, ૧૯ જાન્યુઆરી ૨૦૨૭)</span>
+        <div class="hero-content">
+          <div class="mandala-spin" aria-hidden="true">
+            <svg viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="44" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 4"/>
+              <circle cx="50" cy="50" r="30" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M50 10C55 26 55 36 50 50C45 36 45 26 50 10Z" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M50 90C55 74 55 64 50 50C45 64 45 74 50 90Z" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M10 50C26 45 36 45 50 50C36 55 26 55 10 50Z" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M90 50C74 45 64 45 50 50C64 55 74 55 90 50Z" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="50" cy="50" r="6" fill="currentColor"/>
+            </svg>
+          </div>
+
+          <div class="shri-ganesh">॥ શ્રી ગણેશાય નમઃ ॥ · સ્નેહભર્યું આમંત્રણ</div>
+          <h2 class="seemant-title">સીમંત સંસ્કાર</h2>
+
+          <div class="parents-card">
+            <div class="parent-box">
+              <span class="parent-role">માતાનું નામ</span>
+              <span class="parent-name">ફોરમ</span>
+            </div>
+            <div class="parent-box">
+              <span class="parent-role">પિતાનું નામ</span>
+              <span class="parent-name">જયેશ</span>
             </div>
           </div>
-          <div class="info-row">
-            <div class="info-icon" aria-hidden="true">🕙</div>
-            <div>
-              <strong>Time:</strong> 10:00 AM Onwards
-              <span class="info-gu gujarati" lang="gu">(સવારે ૧૦:૦૦ કલાકે)</span>
+
+          <p class="invite-para">
+            અમારા જીવનમાં આવનાર નાનકડા મહેમાનના આગમનના આનંદમાં યોજાયેલ સીમંત પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.
+          </p>
+
+          <div class="event-ribbon">શુભ પ્રસંગને બાકી સમય</div>
+
+          <div class="countdown" aria-live="polite">
+            <div class="cd-box"><span class="cd-num" id="cd-days">--</span><span class="cd-label">દિવસ</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-hours">--</span><span class="cd-label">કલાક</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-mins">--</span><span class="cd-label">મિનિટ</span></div>
+            <div class="cd-box"><span class="cd-num" id="cd-secs">--</span><span class="cd-label">સેકન્ડ</span></div>
+          </div>
+
+          <div class="info-list">
+            <div class="info-row">
+              <div class="info-icon" aria-hidden="true">📅</div>
+              <div>
+                <strong>તારીખ:</strong> મંગળવાર, ૧૯ જાન્યુઆરી ૨૦૨૭
+                <span class="info-sub">(19-01-2027)</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon" aria-hidden="true">🕙</div>
+              <div>
+                <strong>સમય:</strong> સવારે ૧૦:૦૦ કલાકે
+                <span class="info-sub">(10:00 AM Onwards)</span>
+              </div>
+            </div>
+            <div class="info-row">
+              <div class="info-icon" aria-hidden="true">📍</div>
+              <div>
+                <strong>સ્થળ:</strong> રાજગોર સમાજવાડી, આર.ટી.ઓ. રિલોકેશન સાઇટ, ભુજ, ગુજરાત ૩૭૦૦૦૧
+                <span class="info-sub">(Rajgor Samajwadi, RTO Relocation Site, Bhuj, Gujarat 370001)</span>
+              </div>
             </div>
           </div>
-          <div class="info-row">
-            <div class="info-icon" aria-hidden="true">📍</div>
+
+          <div class="btn-row">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rajgor+Samajwadi%2C+RTO+Relocation+Site%2C+Bhuj%2C+Gujarat+370001" target="_blank" rel="noopener">ગૂગલ મેપ્સમાં ખોલો</a>
+            <button class="btn" id="ics-btn" type="button">કેલેન્ડરમાં ઉમેરો</button>
+            <button class="btn secondary" id="share-btn" type="button">આમંત્રણ શેર કરો</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARRIAGE & LOVE QUOTES IN GUJARATI -->
+    <section id="quotes" class="royal-card reveal">
+      <div class="section-head">
+        <div class="eyebrow">પ્રેમ, લગ્ન અને નવા જીવનના સુવિચાર</div>
+        <h2 class="section-title">લગ્ન, પ્રેમ અને માતૃત્વનો ઉત્સવ</h2>
+        <p class="section-sub">પવિત્ર લગ્નબંધનથી શરૂ થયેલી પ્રેમની યાત્રા હવે નવા મહેમાનના આગમન સાથે વધુ મધુર બની રહી છે.</p>
+      </div>
+
+      <div class="quote-spotlight" id="quote-spotlight">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote class="quote-text" id="q-text"></blockquote>
+        <div class="quote-author" id="q-author"></div>
+        <div class="quote-controls">
+          <button class="q-arrow" id="q-prev" type="button" aria-label="અગાઉનો સુવિચાર">&#8592;</button>
+          <div class="q-dots" id="q-dots" role="tablist" aria-label="સુવિચાર પસંદ કરો"></div>
+          <button class="q-arrow" id="q-next" type="button" aria-label="આગળનો સુવિચાર">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="mini-card">
+          <div class="eyebrow">લગ્નજીવન</div>
+          <p class="mini-quote">“સફળ લગ્નજીવન એ નથી કે જ્યાં કોઈ મતભેદ ન હોય, પરંતુ એ છે કે જ્યાં પ્રેમ અને સમજણ દરેક ક્ષણને સુંદર બનાવે.”</p>
+          <p>— જીવનસંગાથ</p>
+        </article>
+        <article class="mini-card">
+          <div class="eyebrow">પ્રેમ અને વિશ્વાસ</div>
+          <p class="mini-quote">“પ્રેમ એટલે એકબીજાની આંખોમાં નહીં, પરંતુ સાથે મળીને એક સુંદર ભવિષ્યની દિશામાં જોવું.”</p>
+          <p>— પ્રેમનો સંદેશ</p>
+        </article>
+        <article class="mini-card">
+          <div class="eyebrow">માતૃત્વના આશીર્વાદ</div>
+          <p class="mini-quote">“પહેલાં અમે એકબીજાના હતા, પછી અમારું ઘર બન્યું, અને હવે નાનકડા હૃદયના ધબકારાથી અમારી દુનિયા પૂર્ણ થશે.”</p>
+          <p>— પરિવારના આશીર્વાદ</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="reveal">
+      <div class="section-head">
+        <div class="eyebrow">બે હૃદયથી ત્રણ જીવનની સફર</div>
+        <h2 class="section-title">પ્રેમથી પરિવાર સુધીની સફર</h2>
+      </div>
+      <div class="grid-3">
+        <article class="mini-card text-center">
+          <div class="eyebrow">પ્રકરણ ૧</div>
+          <h3>પવિત્ર લગ્નબંધન</h3>
+          <p>પ્રેમ, વિશ્વાસ અને પરિવારના આશીર્વાદ સાથે ફોરમ અને જયેશના જીવનની શુભ શરૂઆત થઈ.</p>
+        </article>
+        <article class="mini-card text-center">
+          <div class="eyebrow">પ્રકરણ ૨</div>
+          <h3>પ્રેમાળ ઘર</h3>
+          <p>દરેક તહેવાર, નાની ખુશીઓ અને પરસ્પર સ્નેહથી અમારો પરિવાર વધુ મજબૂત અને ખુશહાલ બન્યો.</p>
+        </article>
+        <article class="mini-card text-center">
+          <div class="eyebrow">પ્રકરણ ૩</div>
+          <h3>નાનકડું અજવાળું</h3>
+          <p>હવે સીમંત સંસ્કારના આ પાવન પ્રસંગે આવનાર નવા મહેમાનને આવકારવા સૌ ભેગા થઈએ છીએ.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCHEDULE & VENUE -->
+    <section id="details" class="split-grid reveal">
+      <div class="royal-card">
+        <div class="eyebrow">શુભ કાર્યક્રમની રૂપરેખા</div>
+        <h2 class="section-title section-title-sm">મંગળવાર, ૧૯ જાન્યુઆરી ૨૦૨૭</h2>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-time">૧૦:૦૦ સવારે</div>
             <div>
-              <strong>Venue:</strong> Rajgor Samajwadi, RTO Relocation Site, Bhuj, Gujarat 370001
-              <span class="info-gu gujarati" lang="gu">(રાજગોર સમાજવાડી, આર.ટી.ઓ. રિલોકેશન સાઇટ, ભુજ, ગુજરાત ૩૭૦૦૦૧)</span>
+              <div class="tl-title">આગમન અને ગણેશ વંદના</div>
+              <div class="tl-desc">મહેમાનોનું ભાવભીનું સ્વાગત અને શુભ ગણેશ પૂજન.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">૧૦:૩૦ સવારે</div>
+            <div>
+              <div class="tl-title">સીમંત વિધિ અને આશીર્વાદ</div>
+              <div class="tl-desc">પરંપરાગત વિધિ, મંગળ ગીતો અને ફોરમ તથા આવનાર બાળક માટે શુભાશીર્વાદ.</div>
+            </div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-time">૧૨:૦૦ બપોરે</div>
+            <div>
+              <div class="tl-title">સ્વરુચિ ભોજન</div>
+              <div class="tl-desc">પરિવાર અને સ્નેહીજનો સાથે પ્રીતિભોજનનો આનંદ.</div>
             </div>
           </div>
         </div>
-
-        <div class="btn-row">
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rajgor+Samajwadi%2C+RTO+Relocation+Site%2C+Bhuj%2C+Gujarat+370001" target="_blank" rel="noopener">Open in Google Maps</a>
-          <button class="btn" id="ics-btn" type="button">Add to Google Calendar</button>
-          <button class="btn secondary" id="share-btn" type="button">Share Invitation</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REDESIGNED VIDEO INVITATION & AUDIO SHOWCASE -->
-  <section id="video-invite" class="video-showcase reveal">
-    <div class="section-head">
-      <div class="eyebrow eyebrow-gold">Animated Invitation Film · વિડિયો આમંત્રણ</div>
-      <h2 class="section-title">Watch Our Seemant Invitation</h2>
-      <p class="section-sub">Experience the divine animated invitation and listen to our celebratory Seemant melody.</p>
-    </div>
-
-    <div class="video-stage">
-      <div class="cinema-frame" id="cinema-frame">
-        <div class="cinema-inner">
-          <video id="invite-video" autoplay muted loop preload="auto" poster="assets/seemant-poster.jpg">
-            <source src="assets/seemant-video.mp4" type="video/mp4">
-            Your browser does not support HTML5 video.
-          </video>
-        </div>
       </div>
 
-      <div class="video-story-card">
-        <div class="eyebrow eyebrow-gold">Blessings of Bal Krishna</div>
-        <h3>A Sacred Celebration of New Life</h3>
-        <p class="gujarati text-gold-soft" lang="gu">
-          અમારા જીવનમાં આવનાર નાનકડા મહેમાનના આગમનના આનંદમાં યોજાયેલ સીમંત પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.
-        </p>
-        <p>
-          A little one is on the way, and our hearts are filled with gratitude. From the sacred vows of marriage to this joyful Seemant Sanskar, your presence and blessings mean everything to us.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- MARRIAGE & LOVE QUOTES -->
-  <section id="quotes" class="royal-card reveal">
-    <div class="section-head">
-      <div class="eyebrow">Words of Love &amp; Devotion</div>
-      <h2 class="section-title">Marriage, Love &amp; New Beginnings</h2>
-      <p class="section-sub">Celebrating the timeless bond of marriage that nurtures a home and welcomes a new life with endless grace.</p>
-    </div>
-
-    <div class="quote-spotlight" id="quote-spotlight">
-      <div class="quote-mark" aria-hidden="true">“</div>
-      <blockquote class="quote-text" id="q-text"></blockquote>
-      <p class="quote-gujarati gujarati" id="q-gujarati" lang="gu"></p>
-      <div class="quote-author" id="q-author"></div>
-      <div class="quote-controls">
-        <button class="q-arrow" id="q-prev" type="button" aria-label="Previous quote">&#8592;</button>
-        <div class="q-dots" id="q-dots" role="tablist" aria-label="Quote selector"></div>
-        <button class="q-arrow" id="q-next" type="button" aria-label="Next quote">&#8594;</button>
-      </div>
-    </div>
-
-    <div class="grid-3">
-      <article class="mini-card">
-        <div class="eyebrow">On Marriage</div>
-        <p class="mini-quote">“A happy marriage is a long conversation which always seems too short — built on patience, laughter, and quiet kindness.”</p>
-        <p>— André Maurois</p>
-      </article>
-      <article class="mini-card">
-        <div class="eyebrow">On Love</div>
-        <p class="mini-quote">“Love is not just looking at each other, it is looking together in the same direction — now toward a cradle full of dreams.”</p>
-        <p>— Inspired by Antoine de Saint-Exupéry</p>
-      </article>
-      <article class="mini-card">
-        <div class="eyebrow">On Parenthood</div>
-        <p class="mini-quote">“First we had each other, then we built a home, and soon we will hold our whole world in two tiny hands.”</p>
-        <p>— Family Blessing</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- JOURNEY -->
-  <section id="journey" class="reveal">
-    <div class="section-head">
-      <div class="eyebrow">From Two Hearts to Three</div>
-      <h2 class="section-title">A Journey Blessed by Love</h2>
-    </div>
-    <div class="grid-3">
-      <article class="mini-card text-center">
-        <div class="eyebrow">Chapter I</div>
-        <h3>The Sacred Union</h3>
-        <p>Bound by marriage, trust, and lifelong companionship — two families came together in harmony and joy.</p>
-      </article>
-      <article class="mini-card text-center">
-        <div class="eyebrow">Chapter II</div>
-        <h3>Building a Home</h3>
-        <p>Through everyday smiles, festivals, and shared prayers, love deepened into a warm sanctuary.</p>
-      </article>
-      <article class="mini-card text-center">
-        <div class="eyebrow">Chapter III</div>
-        <h3>The Little Miracle</h3>
-        <p>Now, with the Seemant Sanskar, we gather to bless the mother-to-be and welcome tiny footsteps.</p>
-      </article>
-    </div>
-  </section>
-
-  <!-- SCHEDULE & VENUE -->
-  <section id="details" class="split-grid reveal">
-    <div class="royal-card">
-      <div class="eyebrow">Ceremony Itinerary · કાર્યક્રમ</div>
-      <h2 class="section-title section-title-sm">Tuesday, 19 January 2027</h2>
-      <div class="timeline">
-        <div class="tl-item">
-          <div class="tl-time">10:00 AM</div>
-          <div>
-            <div class="tl-title">Arrival &amp; Ganesh Vandana</div>
-            <div class="tl-desc">Warm welcome of guests with traditional tilak and auspicious prayers (આગમન અને ગણેશ વંદના).</div>
+      <div class="royal-card">
+        <div class="eyebrow">પ્રસંગ સ્થળ અને સરનામું</div>
+        <h2 class="section-title section-title-sm">આપનું સ્વાગત છે</h2>
+        <div class="venue-box">
+          <div class="eyebrow">સ્થળ</div>
+          <div class="venue-name">રાજગોર સમાજવાડી</div>
+          <p class="venue-addr-gu">આર.ટી.ઓ. રિલોકેશન સાઇટ, ભુજ, ગુજરાત ૩૭૦૦૦૧</p>
+          <p class="venue-addr-en">Rajgor Samajwadi, RTO Relocation Site, Bhuj, Gujarat 370001</p>
+          <div class="btn-row btn-row-start">
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rajgor+Samajwadi%2C+RTO+Relocation+Site%2C+Bhuj%2C+Gujarat+370001" target="_blank" rel="noopener">દિશા મેળવો (Maps)</a>
+            <button class="btn secondary" id="copy-addr" type="button">સરનામું કોપી કરો</button>
           </div>
         </div>
-        <div class="tl-item">
-          <div class="tl-time">10:30 AM</div>
-          <div>
-            <div class="tl-title">Seemant Vidhi &amp; Blessings</div>
-            <div class="tl-desc">Sacred rituals, folk songs, and heartfelt blessings for Foram &amp; the baby-to-be (સીમંત વિધિ).</div>
+        <div class="attire-note">
+          <span class="attire-icon" aria-hidden="true">🪷</span>
+          <div><strong>પરિધાન સૂચન:</strong> પરંપરાગત ભારતીય વસ્ત્રો (આઈવરી, મરૂન, ગુલાબી અથવા સોનેરી રંગ).</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLESSINGS WALL -->
+    <section id="blessings" class="royal-card reveal">
+      <div class="section-head section-head-compact">
+        <div class="eyebrow">શુભેચ્છાઓ અને આશીર્વાદ</div>
+        <h2 class="section-title">આશીર્વાદ સંદેશ</h2>
+        <p class="section-sub">ફોરમ, જયેશ અને આવનાર નાનકડા મહેમાન માટે આપની શુભેચ્છાઓ અને આશીર્વાદ લખો.</p>
+      </div>
+
+      <div class="blessings-grid">
+        <form id="wish-form">
+          <div class="form-group">
+            <label for="w-name">આપનું નામ</label>
+            <input class="form-control" id="w-name" type="text" placeholder="દા.ત. રમેશભાઈ અને પરિવાર" required maxlength="60">
           </div>
-        </div>
-        <div class="tl-item">
-          <div class="tl-time">12:00 PM</div>
-          <div>
-            <div class="tl-title">Swaruchi Bhojan (Festive Lunch)</div>
-            <div class="tl-desc">Traditional Gujarati feast shared with family, friends, and loved ones (સ્વરુચિ ભોજન).</div>
+          <div class="form-group">
+            <label for="w-status">ઉપસ્થિતિ</label>
+            <select class="form-control" id="w-status">
+              <option value="સહપરિવાર પધારીશું">સહપરિવાર પધારીશું</option>
+              <option value="દૂરથી આશીર્વાદ પાઠવું છું">દૂરથી આશીર્વાદ પાઠવું છું</option>
+            </select>
           </div>
-        </div>
+          <div class="form-group">
+            <label for="w-msg">આપનો આશીર્વાદ સંદેશ</label>
+            <textarea class="form-control" id="w-msg" rows="4" placeholder="ફોરમ અને જયેશ માટે શુભેચ્છા સંદેશ લખો..." required maxlength="280"></textarea>
+          </div>
+          <button class="btn btn-full" type="submit">શુભેચ્છા મોકલો</button>
+        </form>
+        <div class="wishes-list" id="wishes-list" aria-live="polite"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="royal-card">
-      <div class="eyebrow">Venue &amp; Hospitality · સ્થળ</div>
-      <h2 class="section-title section-title-sm">Where We Gather</h2>
-      <div class="venue-box">
-        <div class="eyebrow">Event Location</div>
-        <div class="venue-name">Rajgor Samajwadi</div>
-        <p class="venue-addr-en">RTO Relocation Site, Bhuj, Gujarat 370001</p>
-        <p class="gujarati venue-addr-gu" lang="gu">
-          રાજગોર સમાજવાડી, આર.ટી.ઓ. રિલોકેશન સાઇટ, ભુજ, ગુજરાત ૩૭૦૦૦૧
-        </p>
-        <div class="btn-row btn-row-start">
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Rajgor+Samajwadi%2C+RTO+Relocation+Site%2C+Bhuj%2C+Gujarat+370001" target="_blank" rel="noopener">Get Directions</a>
-          <button class="btn secondary" id="copy-addr" type="button">Copy Address</button>
-        </div>
+    <!-- FOOTER -->
+    <footer class="royal-card footer-card reveal">
+      <div class="eyebrow">સ્નેહ અને આભાર સહ</div>
+      <h3>ફોરમ અને જયેશ</h3>
+      <p class="footer-gu">આપના આગમનથી અમારો આનંદ બમણો થશે.</p>
+      <p class="section-sub">આપના આશીર્વાદ અને પ્રેમાળ હાજરી અમારા આ શુભ પ્રસંગને અવિસ્મરણીય બનાવશે.</p>
+      <div class="btn-row btn-row-mt">
+        <a class="btn" id="wa-share" href="#" target="_blank" rel="noopener">વોટ્સએપ પર શેર કરો</a>
+        <button class="btn secondary" id="copy-invite" type="button">આમંત્રણ ટેક્સ્ટ કોપી કરો</button>
       </div>
-      <div class="attire-note">
-        <span class="attire-icon" aria-hidden="true">🪷</span>
-        <div><strong>Dress Code:</strong> Traditional Ethnic Wear in ivory, maroon, pastel pink, or gold tones.</div>
-      </div>
-    </div>
-  </section>
+      <p class="footer-meta">મંગળવાર · ૧૯ જાન્યુઆરી ૨૦૨૭ · સવારે ૧૦:૦૦ કલાકે · ભુજ, ગુજરાત</p>
+    </footer>
 
-  <!-- BLESSINGS WALL -->
-  <section id="blessings" class="royal-card reveal">
-    <div class="section-head section-head-compact">
-      <div class="eyebrow">Share Your Love · શુભેચ્છાઓ</div>
-      <h2 class="section-title">Blessings &amp; Wishes Wall</h2>
-      <p class="section-sub">Leave a warm blessing, marriage wisdom, or a note of love for Foram, Jayesh, and their little one.</p>
-    </div>
-
-    <div class="blessings-grid">
-      <form id="wish-form">
-        <div class="form-group">
-          <label for="w-name">Your Name</label>
-          <input class="form-control" id="w-name" type="text" placeholder="e.g., Rameshbhai &amp; Family" required maxlength="60">
-        </div>
-        <div class="form-group">
-          <label for="w-status">Attendance</label>
-          <select class="form-control" id="w-status">
-            <option value="Joyfully Attending">Joyfully Attending</option>
-            <option value="Sending Blessings from Afar">Sending Blessings from Afar</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="w-msg">Your Blessing or Quote</label>
-          <textarea class="form-control" id="w-msg" rows="4" placeholder="Write a heartfelt blessing for Foram &amp; Jayesh..." required maxlength="280"></textarea>
-        </div>
-        <button class="btn btn-full" type="submit">Post Blessing</button>
-      </form>
-      <div class="wishes-list" id="wishes-list" aria-live="polite"></div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="royal-card footer-card reveal">
-    <div class="eyebrow">With Love &amp; Gratitude</div>
-    <h3>Foram &amp; Jayesh</h3>
-    <p class="gujarati footer-gu" lang="gu">
-      આપના આગમનથી અમારો આનંદ બમણો થશે.
-    </p>
-    <p class="section-sub">Your presence, prayers, and warm blessings will make this Seemant Sanskar truly unforgettable.</p>
-    <div class="btn-row btn-row-mt">
-      <a class="btn" id="wa-share" href="#" target="_blank" rel="noopener">Share on WhatsApp</a>
-      <button class="btn secondary" id="copy-invite" type="button">Copy Invitation Text</button>
-    </div>
-    <p class="footer-meta">
-      Tuesday · 19 January 2027 · 10:00 AM · Bhuj, Gujarat
-    </p>
-  </footer>
-
-</main>
+  </main>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (() => {
   const EVENT_DATE = new Date("2027-01-19T10:00:00+05:30");
-  const VENUE_ADDR = "Rajgor Samajwadi, RTO Relocation Site, Bhuj, Gujarat 370001";
+  const VENUE_ADDR = "રાજગોર સમાજવાડી, આર.ટી.ઓ. રિલોકેશન સાઇટ, ભુજ, ગુજરાત ૩૭૦૦૦૧";
+  const VENUE_ADDR_EN = "Rajgor Samajwadi, RTO Relocation Site, Bhuj, Gujarat 370001";
   const SHARE_TEXT =
-    "|| શ્રી ગણેશાય નમઃ ||\n" +
-    "You are warmly invited to Foram & Jayesh's Seemant Sanskar!\n" +
-    "Tuesday, 19 January 2027 at 10:00 AM Onwards\n" +
-    VENUE_ADDR;
+    "॥ શ્રી ગણેશાય નમઃ ॥\n" +
+    "સીમંત સંસ્કાર - સ્નેહભર્યું આમંત્રણ\n" +
+    "માતા: ફોરમ | પિતા: જયેશ\n" +
+    "તારીખ: મંગળવાર, ૧૯ જાન્યુઆરી ૨૦૨૭ (19-01-2027)\n" +
+    "સમય: સવારે ૧૦:૦૦ કલાકે (10:00 AM)\n" +
+    "સ્થળ: " + VENUE_ADDR;
 
   const toastEl = document.getElementById("toast");
   let toastTimer;
@@ -1170,6 +1186,150 @@ section { margin-bottom: 52px; }
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
   }
+
+  // Cover Page Open / Close
+  const coverScreen = document.getElementById("cover-screen");
+  const invitationShell = document.getElementById("invitation-shell");
+  const openBtn = document.getElementById("open-invite-btn");
+  const backBtn = document.getElementById("back-to-cover");
+
+  // =========================================================
+  // DIVINE BANSURI FLUTE & TANPURA DEVOTIONAL AUDIO (Web Audio)
+  // =========================================================
+  let audioCtx = null;
+  let masterGain = null;
+  let fluteTimer = null;
+  let droneOscs = [];
+  let isMusicPlaying = false;
+  const audioToggle = document.getElementById("audio-toggle");
+  const audioLabel = document.getElementById("audio-label");
+
+  // Raag Bhupali (Sa Re Ga Pa Dha Sa') peaceful Krishna flute frequencies
+  const MELODY = [
+    { f: 392.00, d: 1.4 }, // Pa
+    { f: 440.00, d: 1.1 }, // Dha
+    { f: 523.25, d: 1.8 }, // Sa'
+    { f: 440.00, d: 1.0 }, // Dha
+    { f: 392.00, d: 1.3 }, // Pa
+    { f: 329.63, d: 1.5 }, // Ga
+    { f: 293.66, d: 1.2 }, // Re
+    { f: 261.63, d: 2.0 }, // Sa
+    { f: 293.66, d: 1.0 }, // Re
+    { f: 329.63, d: 1.4 }, // Ga
+    { f: 392.00, d: 2.0 }  // Pa
+  ];
+  let noteStep = 0;
+
+  function syncAudioUI(playing) {
+    audioToggle.classList.toggle("playing", playing);
+    audioToggle.setAttribute("aria-pressed", String(playing));
+    audioLabel.textContent = playing ? "સંગીત બંધ કરો" : "વાંસળી સંગીત";
+  }
+
+  function playFluteNote() {
+    if (!isMusicPlaying || !audioCtx || audioCtx.state !== "running") return;
+    const item = MELODY[noteStep % MELODY.length];
+    noteStep++;
+    const now = audioCtx.currentTime;
+
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const lfo = audioCtx.createOscillator();
+    const lfoGain = audioCtx.createGain();
+    const env = audioCtx.createGain();
+
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(item.f, now);
+
+    osc2.type = "triangle";
+    osc2.frequency.setValueAtTime(item.f * 2, now);
+
+    const harmGain = audioCtx.createGain();
+    harmGain.gain.setValueAtTime(0.08, now);
+
+    // Gentle Bansuri vibrato
+    lfo.frequency.setValueAtTime(4.8, now);
+    lfoGain.gain.setValueAtTime(2.6, now);
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc1.frequency);
+
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(0.11, now + 0.28);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + item.d);
+
+    osc1.connect(env);
+    osc2.connect(harmGain);
+    harmGain.connect(env);
+    env.connect(masterGain);
+
+    osc1.start(now);
+    osc2.start(now);
+    lfo.start(now);
+    osc1.stop(now + item.d + 0.05);
+    osc2.stop(now + item.d + 0.05);
+    lfo.stop(now + item.d + 0.05);
+
+    fluteTimer = setTimeout(playFluteNote, (item.d * 0.85) * 1000);
+  }
+
+  async function startDivineAudio() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!audioCtx) {
+      audioCtx = new AudioCtx();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.85, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+    }
+    if (audioCtx.state === "suspended") {
+      await audioCtx.resume();
+    }
+    if (isMusicPlaying) return;
+    isMusicPlaying = true;
+    syncAudioUI(true);
+
+    // Soft Tanpura Drone (Sa + Pa)
+    [130.81, 196.00].forEach((freq) => {
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(0.032, audioCtx.currentTime);
+      osc.connect(g);
+      g.connect(masterGain);
+      osc.start();
+      droneOscs.push({ osc, g });
+    });
+
+    playFluteNote();
+  }
+
+  function stopDivineAudio() {
+    isMusicPlaying = false;
+    clearTimeout(fluteTimer);
+    droneOscs.forEach(({ osc }) => { try { osc.stop(); } catch {} });
+    droneOscs = [];
+    syncAudioUI(false);
+  }
+
+  openBtn.addEventListener("click", () => {
+    coverScreen.classList.add("is-hidden");
+    document.body.classList.remove("cover-locked");
+    invitationShell.classList.add("is-open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    startDivineAudio().catch(() => {});
+  });
+
+  backBtn.addEventListener("click", () => {
+    coverScreen.classList.remove("is-hidden");
+    document.body.classList.add("cover-locked");
+    window.scrollTo({ top: 0 });
+  });
+
+  audioToggle.addEventListener("click", () => {
+    if (isMusicPlaying) stopDivineAudio();
+    else startDivineAudio().catch(() => {});
+  });
 
   // Sticky navbar
   const navbar = document.getElementById("navbar");
@@ -1193,126 +1353,52 @@ section { margin-bottom: 52px; }
     reveals.forEach((el) => el.classList.add("visible"));
   }
 
-  // Countdown
+  // Countdown (Gujarati numerals helper)
+  const GU_DIGITS = ["૦", "૧", "૨", "૩", "૪", "૫", "૬", "૭", "૮", "૯"];
+  const toGu = (n) => String(Math.max(0, n)).padStart(2, "0").replace(/\d/g, (d) => GU_DIGITS[d]);
+
   const dEl = document.getElementById("cd-days");
   const hEl = document.getElementById("cd-hours");
   const mEl = document.getElementById("cd-mins");
   const sEl = document.getElementById("cd-secs");
-  const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
 
   function updateCountdown() {
     const diff = EVENT_DATE.getTime() - Date.now();
     if (diff <= 0) {
-      dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "00";
+      dEl.textContent = hEl.textContent = mEl.textContent = sEl.textContent = "૦૦";
       return;
     }
-    dEl.textContent = pad(Math.floor(diff / 86400000));
-    hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
-    mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
-    sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+    dEl.textContent = toGu(Math.floor(diff / 86400000));
+    hEl.textContent = toGu(Math.floor((diff % 86400000) / 3600000));
+    mEl.textContent = toGu(Math.floor((diff % 3600000) / 60000));
+    sEl.textContent = toGu(Math.floor((diff % 60000) / 1000));
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // Audio & Video Autoplay + Coordination
-  const bgAudio = document.getElementById("bg-audio");
-  const audioToggle = document.getElementById("audio-toggle");
-  const audioLabel = document.getElementById("audio-label");
-  const video = document.getElementById("invite-video");
-  const cinemaFrame = document.getElementById("cinema-frame");
-  let userMutedBg = false;
-
-  function syncAudioUI(playing) {
-    audioToggle.classList.toggle("playing", playing);
-    audioToggle.setAttribute("aria-pressed", String(playing));
-    audioLabel.textContent = playing ? "Pause Audio" : "Play Invitation Audio";
-  }
-
-  async function tryAutoplayBgAudio() {
-    if (userMutedBg || !bgAudio.paused) return true;
-    try {
-      await bgAudio.play();
-      syncAudioUI(true);
-      return true;
-    } catch {
-      syncAudioUI(false);
-      return false;
-    }
-  }
-
-  // Attempt immediate autoplay for both video (muted) and whole-page audio
-  video.playsInline = true;
-  video.play().catch(() => {});
-  tryAutoplayBgAudio().then((started) => {
-    if (!started) {
-      showToast("Tap anywhere to start invitation audio");
-    }
-  });
-
-  // Fallback: start whole-page audio on first user interaction anywhere if browser blocked initial autoplay
-  function unlockAudioOnce() {
-    if (!userMutedBg && bgAudio.paused) {
-      tryAutoplayBgAudio();
-    }
-    ["pointerdown", "touchstart", "keydown"].forEach((evt) =>
-      window.removeEventListener(evt, unlockAudioOnce)
-    );
-  }
-  ["pointerdown", "touchstart", "keydown"].forEach((evt) =>
-    window.addEventListener(evt, unlockAudioOnce, { passive: true })
-  );
-
-  audioToggle.addEventListener("click", async (e) => {
-    e.stopPropagation();
-    try {
-      if (bgAudio.paused) {
-        userMutedBg = false;
-        await bgAudio.play();
-        syncAudioUI(true);
-      } else {
-        userMutedBg = true;
-        bgAudio.pause();
-        syncAudioUI(false);
-      }
-    } catch {
-      showToast("Tap anywhere on the page to play audio.");
-    }
-  });
-
-  video.addEventListener("play", () => {
-    cinemaFrame.classList.add("is-playing");
-  });
-  video.addEventListener("pause", () => cinemaFrame.classList.remove("is-playing"));
-  video.addEventListener("ended", () => cinemaFrame.classList.remove("is-playing"));
-
-  // Quotes Carousel
+  // Gujarati Quotes Carousel
   const QUOTES = [
     {
-      text: "A great marriage is not when the 'perfect couple' comes together. It is when an imperfect couple learns to enjoy their differences and build a lifetime of love.",
-      gujarati: "પ્રેમ અને વિશ્વાસથી બંધાયેલ લગ્નજીવન હવે માતૃત્વ અને પિતૃત્વના સુંદર આશીર્વાદ તરફ આગળ વધી રહ્યું છે.",
-      author: "Dave Meurer · Marriage Wisdom"
+      text: "પ્રેમ અને વિશ્વાસથી બંધાયેલ લગ્નજીવન હવે માતૃત્વ અને પિતૃત્વના સુંદર આશીર્વાદ તરફ આગળ વધી રહ્યું છે.",
+      author: "લગ્ન અને પરિવારનો સંદેશ"
     },
     {
-      text: "To love and be loved is to feel the sun from both sides — and welcoming a child is watching that warmth bloom into a brand new morning.",
-      gujarati: "જ્યાં સ્નેહ, સમજણ અને પરિવારના આશીર્વાદ હોય, ત્યાં દરેક નવું આગમન ઉત્સવ બની જાય છે.",
-      author: "David Viscott · On Love & Family"
+      text: "જ્યાં સ્નેહ, સમજણ અને વડીલોના આશીર્વાદ હોય, ત્યાં દરેક નવું આગમન જીવનનો સૌથી મોટો ઉત્સવ બની જાય છે.",
+      author: "શુભ આશીર્વચન"
     },
     {
-      text: "The best thing to hold onto in life is each other; the greatest gift of that love is the little heartbeat you welcome together.",
-      gujarati: "નાનકડા પગલાં અને નિર્દોષ હાસ્ય સાથે ઘર આંગણું ફરી એકવાર ખુશીઓથી મહેકી ઉઠશે.",
-      author: "Inspired by Audrey Hepburn"
+      text: "સાત ફેરાના વચનોથી શરૂ થયેલી સફર આજે નાનકડા મહેમાનના આગમન સાથે જીવનના સૌથી મધુર વળાંક પર પહોંચી છે.",
+      author: "ફોરમ અને જયેશ"
     },
     {
-      text: "Chains do not hold a marriage together. It is threads, hundreds of tiny threads, which sew two hearts together through the years.",
-      gujarati: "સાત ફેરાના વચનોથી શરૂ થયેલી સફર આજે જીવનના સૌથી મધુર વળાંક પર પહોંચી છે.",
-      author: "Simone Signoret · Timeless Love"
+      text: "નાનકડા પગલાં અને નિર્દોષ હાસ્ય સાથે ઘર આંગણું ફરી એકવાર ખુશીઓ અને મંગળ ગીતોથી મહેકી ઉઠશે.",
+      author: "સ્નેહીજનોની શુભેચ્છા"
     }
   ];
 
   let qIdx = 0;
   let qPaused = false;
   const qText = document.getElementById("q-text");
-  const qGuj = document.getElementById("q-gujarati");
   const qAuthor = document.getElementById("q-author");
   const qDots = document.getElementById("q-dots");
   const qSpot = document.getElementById("quote-spotlight");
@@ -1321,7 +1407,7 @@ section { margin-bottom: 52px; }
     const dot = document.createElement("button");
     dot.className = "q-dot" + (idx === 0 ? " active" : "");
     dot.type = "button";
-    dot.setAttribute("aria-label", `Show quote ${idx + 1}`);
+    dot.setAttribute("aria-label", `સુવિચાર ${idx + 1}`);
     dot.addEventListener("click", () => renderQuote(idx));
     qDots.appendChild(dot);
   });
@@ -1332,7 +1418,6 @@ section { margin-bottom: 52px; }
     qText.style.opacity = "0";
     setTimeout(() => {
       qText.textContent = item.text;
-      qGuj.textContent = item.gujarati;
       qAuthor.textContent = item.author;
       qText.style.opacity = "1";
     }, 150);
@@ -1346,18 +1431,18 @@ section { margin-bottom: 52px; }
   qSpot.addEventListener("mouseleave", () => { qPaused = false; });
   setInterval(() => { if (!qPaused) renderQuote(qIdx + 1); }, 6500);
 
-  // Blessings Wall
-  const STORAGE_KEY = "foram_jayesh_seemant_wishes_v1";
+  // Gujarati Blessings Wall
+  const STORAGE_KEY = "foram_jayesh_seemant_wishes_gu_v1";
   const DEFAULT_WISHES = [
     {
-      name: "Parivar & Elders",
-      status: "Joyfully Attending",
-      msg: "May Lord Ganesha and Bal Krishna shower endless health, joy, and divine blessings upon Foram, Jayesh, and the little angel on the way."
+      name: "પરિવાર અને વડીલો",
+      status: "સહપરિવાર પધારીશું",
+      msg: "ભગવાન શ્રી ગણેશ અને બાલ કૃષ્ણ ફોરમ, જયેશ અને આવનાર નાનકડા મહેમાનને ઉત્તમ સ્વાસ્થ્ય અને અપાર ખુશીઓ અર્પે તેવી પ્રાર્થના."
     },
     {
-      name: "Friends & Well-Wishers",
-      status: "Joyfully Attending",
-      msg: "From your wedding day to this beautiful Seemant Sanskar — wishing your growing family a lifetime of love and laughter!"
+      name: "મિત્રો અને સ્નેહીજનો",
+      status: "સહપરિવાર પધારીશું",
+      msg: "લગ્નના મંગળ ફેરાથી આજની સીમંત વિધિ સુધી — આપના પરિવારમાં સદાય પ્રેમ અને હાસ્ય ગુંજતું રહે તેવી હાર્દિક શુભેચ્છા!"
     }
   ];
 
@@ -1403,7 +1488,7 @@ section { margin-bottom: 52px; }
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes)); } catch {}
     renderWishes();
     e.target.reset();
-    showToast("Your blessing has been added!");
+    showToast("આપની શુભેચ્છા ઉમેરાઈ ગઈ છે!");
   });
 
   // Share, Copy & Calendar
@@ -1416,20 +1501,20 @@ section { margin-bottom: 52px; }
         await navigator.clipboard.writeText(text);
         showToast(successMsg);
       } else {
-        showToast("Please copy manually from your browser.");
+        showToast("કૃપા કરીને બ્રાઉઝરમાંથી કોપી કરો.");
       }
-    } catch { showToast("Unable to copy automatically."); }
+    } catch { showToast("કોપી કરવામાં સમસ્યા આવી."); }
   }
 
-  document.getElementById("copy-addr").addEventListener("click", () => copyText(VENUE_ADDR, "Venue address copied!"));
-  document.getElementById("copy-invite").addEventListener("click", () => copyText(SHARE_TEXT + "\n" + location.href, "Invitation copied! Ready for WhatsApp."));
+  document.getElementById("copy-addr").addEventListener("click", () => copyText(VENUE_ADDR + " (" + VENUE_ADDR_EN + ")", "સરનામું કોપી થઈ ગયું!"));
+  document.getElementById("copy-invite").addEventListener("click", () => copyText(SHARE_TEXT + "\n" + location.href, "આમંત્રણ કોપી થઈ ગયું! હવે વોટ્સએપમાં પેસ્ટ કરો."));
   document.getElementById("share-btn").addEventListener("click", async () => {
-    const data = { title: "Foram & Jayesh – Seemant Sanskar", text: SHARE_TEXT, url: location.href };
+    const data = { title: "સીમંત સંસ્કાર – ફોરમ અને જયેશ", text: SHARE_TEXT, url: location.href };
     try {
       if (navigator.share) await navigator.share(data);
-      else await copyText(SHARE_TEXT + "\n" + location.href, "Invitation copied! Paste it into WhatsApp.");
+      else await copyText(SHARE_TEXT + "\n" + location.href, "આમંત્રણ કોપી થઈ ગયું! વોટ્સએપમાં શેર કરો.");
     } catch (err) {
-      if (err.name !== "AbortError") showToast("Use the WhatsApp or Copy button below to share.");
+      if (err.name !== "AbortError") showToast("નીચે આપેલા વોટ્સએપ બટનથી શેર કરો.");
     }
   });
 
@@ -1437,15 +1522,15 @@ section { margin-bottom: 52px; }
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Foram & Jayesh//Seemant Sanskar//EN",
+      "PRODID:-//Foram & Jayesh//Seemant Sanskar//GU",
       "BEGIN:VEVENT",
       "UID:foram-jayesh-seemant-2027@invite",
-      "DTSTAMP:20261217T063000Z",
+      "DTSTAMP:20261217T085000Z",
       "DTSTART:20270119T043000Z",
       "DTEND:20270119T083000Z",
-      "SUMMARY:Foram & Jayesh - Seemant Sanskar",
-      "DESCRIPTION:Seemant Ceremony of Foram & Jayesh. Join us with family and blessings!",
-      "LOCATION:" + VENUE_ADDR,
+      "SUMMARY:સીમંત સંસ્કાર - ફોરમ અને જયેશ",
+      "DESCRIPTION:ફોરમ અને જયેશના સીમંત સંસ્કાર પ્રસંગે આપ સહપરિવાર પધારી આશીર્વાદ આપશો.",
+      "LOCATION:" + VENUE_ADDR_EN,
       "END:VEVENT",
       "END:VCALENDAR"
     ].join("\r\n");
@@ -1458,10 +1543,10 @@ section { margin-bottom: 52px; }
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast("Calendar event downloaded!");
+    showToast("કેલેન્ડર ઇવેન્ટ ડાઉનલોડ થઈ ગઈ!");
   });
 
-  // Cherry Blossom & Temple Gold Canvas
+  // Whole-Page Cherry Blossom Petals & Golden Sparkles
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.getElementById("petals-canvas");
   if (!reducedMotion && canvas.getContext) {
@@ -1474,17 +1559,17 @@ section { margin-bottom: 52px; }
     }, { passive: true });
 
     const COLORS = [
-      "rgba(244, 182, 194, 0.55)",
-      "rgba(233, 123, 152, 0.35)",
-      "rgba(231, 198, 117, 0.45)"
+      "rgba(244, 182, 194, 0.58)",
+      "rgba(233, 123, 152, 0.36)",
+      "rgba(235, 208, 130, 0.52)"
     ];
 
-    const petals = Array.from({ length: 28 }, () => ({
+    const petals = Array.from({ length: 32 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h,
       r: 4 + Math.random() * 6,
       vx: -0.35 + Math.random() * 0.7,
-      vy: 0.45 + Math.random() * 0.8,
+      vy: 0.45 + Math.random() * 0.85,
       rot: Math.random() * Math.PI * 2,
       vrot: -0.015 + Math.random() * 0.03,
       color: COLORS[Math.floor(Math.random() * COLORS.length)]
@@ -1493,7 +1578,7 @@ section { margin-bottom: 52px; }
     function draw() {
       ctx.clearRect(0, 0, w, h);
       for (const p of petals) {
-        p.x += p.vx + Math.sin(p.y * 0.01) * 0.25;
+        p.x += p.vx + Math.sin(p.y * 0.01) * 0.28;
         p.y += p.vy;
         p.rot += p.vrot;
         if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
